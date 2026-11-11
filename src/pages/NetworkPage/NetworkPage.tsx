@@ -6,6 +6,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import styles from './NetworkPage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 
 // Fix for default marker icons in React-Leaflet
 import icon from 'leaflet/dist/images/marker-icon.png';
@@ -146,6 +147,7 @@ const mapMembers: MapMember[] = Object.entries(mapFiles)
   .filter(m => String(m.publishOnSite) !== 'false');
 
 export default function NetworkPage() {
+  useSEO({ title: 'The Northeast CSF Network', description: 'Connect with farmers, Extension specialists, and agricultural advisors across the Northeast building climate resilience.', path: '/network' });
   const { items } = useMarkdownContent(files);
   const [activeRegion, setActiveRegion] = useState('All');
   const [expanded, setExpanded] = useState<Set<string>>(new Set());

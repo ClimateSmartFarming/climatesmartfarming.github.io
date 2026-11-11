@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useMarkdownContent } from '../../hooks/useMarkdownContent';
 import MarkdownRenderer from '../../components/markdown/MarkdownRenderer';
+import { useSEO } from '../../hooks/useSEO';
 import styles from './ToolPage.module.css';
 
 // Import markdown files
@@ -74,6 +75,8 @@ const ToolPage: React.FC = () => {
     iframeWidth: undefined as string | undefined,
     body: legacyTool.detail || '',
   } : null;
+
+  useSEO({ title: tool?.title, description: tool?.description, image: tool?.image, path: '/tools/' + (id ?? '') });
 
   if (!tool) {
     return (

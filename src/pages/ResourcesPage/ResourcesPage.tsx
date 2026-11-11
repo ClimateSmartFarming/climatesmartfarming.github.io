@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import styles from './ResourcesPage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 import { resources as resourcesData, filterCategories } from '../../data/resources';
 
 // Import all resource markdown files
@@ -90,6 +91,7 @@ function getFilterDisplayName(slug: string): string {
 const ITEMS_PER_PAGE = 12;
 
 export default function ResourcesPage() {
+  useSEO({ title: 'Resources', description: 'Fact sheets, reports, tools, and educational materials to help Northeast farmers build climate resilience.', path: '/resources' });
   const [searchParams, setSearchParams] = useSearchParams();
   const activeFilter = searchParams.get('filter') || '';
   const currentPage = parseInt(searchParams.get('page') || '1', 10);

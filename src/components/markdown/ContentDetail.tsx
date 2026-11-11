@@ -14,6 +14,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useMarkdownContent } from '../../hooks/useMarkdownContent';
+import { useSEO } from '../../hooks/useSEO';
 import MarkdownRenderer from './MarkdownRenderer';
 import Container from '../common/Container/Container';
 import { featuredTools } from '../../data/tools';
@@ -29,6 +30,7 @@ const ContentDetail: React.FC<Props> = ({ files, backPath, backLabel = 'Back' })
   const { id } = useParams<{ id: string }>();
   const { getItem, items } = useMarkdownContent(files);
   const item = id ? getItem(id) : undefined;
+  useSEO({ title: item?.meta.title as string, description: item?.meta.excerpt as string, image: item?.meta.image as string, path: backPath + '/' + (id ?? ''), type: 'article' });
   const [readingProgress, setReadingProgress] = useState(0);
   const articleRef = useRef<HTMLElement>(null);
 

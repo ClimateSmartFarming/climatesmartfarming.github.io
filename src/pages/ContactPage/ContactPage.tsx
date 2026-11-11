@@ -1,6 +1,7 @@
 // src/pages/ContactPage/ContactPage.tsx
 import React from 'react';
 import styles from './ContactPage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 
 const PARTNERS = [
   {
@@ -34,6 +35,7 @@ const PHOTO_CREDITS = [
 ];
 
 export default function ContactPage() {
+  useSEO({ title: 'Contact Us', description: 'Reach the Cornell Climate Smart Farming Program team and Extension specialists across New York and the Northeast.', path: '/contact' });
   return (
     <div className={styles.page}>
       {/* Hero */}

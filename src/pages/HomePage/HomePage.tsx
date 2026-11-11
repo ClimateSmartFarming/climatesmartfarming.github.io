@@ -6,6 +6,7 @@ import Container from '../../components/common/Container/Container';
 import { CarouselSlides } from '../../data/Carousel';
 import { useMarkdownContent } from '../../hooks/useMarkdownContent';
 import styles from './HomePage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 
 // Import all markdown files
 const farmerStoryFiles = import.meta.glob('/src/content/farmer-stories/*.md', {
@@ -182,6 +183,7 @@ function usePrefersReducedMotion() {
 }
 
 const HomePage: React.FC = () => {
+  useSEO({ title: 'Home', description: 'Cornell Climate Smart Farming helps Northeast farmers adapt to a changing climate with free, research-based decision tools, resources, and a farmer network.', path: '/' });
   const currentSeason = getCurrentSeason();
   const allTools = getAllTools();
   const prefersReducedMotion = usePrefersReducedMotion();

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useMarkdownContent } from '../../hooks/useMarkdownContent';
 import { marked } from 'marked';
 import styles from './AboutPage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 
 const files = import.meta.glob('/src/content/about/*.md', {
   eager: true, query: '?raw', import: 'default',
@@ -23,6 +24,7 @@ const PILLARS = [
 ];
 
 export default function AboutPage() {
+  useSEO({ title: 'About', description: 'Learn about the Cornell Climate Smart Farming Program and its mission to help Northeast farmers adapt to a changing climate.', path: '/about' });
   const { items } = useMarkdownContent(files);
 
   const { meta, html } = useMemo(() => {

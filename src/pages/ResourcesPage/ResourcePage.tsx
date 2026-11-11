@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useSEO } from '../../hooks/useSEO';
 import styles from './ResourcePage.module.css';
 
 // Import all resource markdown files
@@ -146,6 +147,10 @@ export default function ResourcePage() {
   const filePath = Object.keys(resourceFiles).find((path) =>
     path.endsWith(`/${id}.md`)
   );
+
+  const seoRaw = filePath ? (resourceFiles[filePath] as string) : '';
+  const seoMeta = seoRaw ? parseFrontmatter(seoRaw).frontmatter : {};
+  useSEO({ title: seoMeta.title as string, description: seoMeta.description as string, image: seoMeta.image as string, path: '/resources/' + (id ?? '') });
 
   if (!filePath) {
     return (

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { featuredTools, toolCategories } from '../../data/tools';
 import styles from './ToolsSummaryPage.module.css';
+import { useSEO } from '../../hooks/useSEO';
 
 const sortedTools = [...featuredTools].sort((a, b) => a.title.localeCompare(b.title));
 
@@ -11,6 +12,7 @@ const sortedCategories = [
 ];
 
 const ToolsSummaryPage: React.FC = () => {
+  useSEO({ title: 'Climate Smart Farming Tools', description: 'Free, location-specific climate and weather decision tools for Northeast farmers, developed by Cornell and the Northeast Regional Climate Center.', path: '/tools' });
   const [activeCategory, setActiveCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
