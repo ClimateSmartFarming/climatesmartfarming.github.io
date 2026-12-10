@@ -4,7 +4,7 @@ title: "How Biochar and AI Are Transforming Dairy Farming "
 date: 2026-12-10
 author: Dalton Mullins, Candace Hulbert, Willow Martin
 category: Research & Publications
-image: https://www.youtube.com/watch?v=4xHfoblcQPo
+image: ""
 excerpt: Spruce Haven Farm in Union Springs, New York, is producing more than
   milk. In collaboration with Cornell University researchers and AI-LEAF, the
   dairy farm is pioneering the use of biochar and artificial intelligence to
@@ -13,7 +13,7 @@ excerpt: Spruce Haven Farm in Union Springs, New York, is producing more than
   researchers are working to develop innovative decision-support tools that
   benefit both agricultural productivity and the environment.
 ---
-Dairy farms can produce more than milk. Spruce Haven Farm in Union Springs, NY, is a dairy farm that is working to turn cow manure into something that can improve farming practices and potentially save the planet: biochar. 
+Dairy farms can produce more than milk. Spruce Haven Farm in Union Springs, NY, is a dairy farm that is working to turn cow manure into something that can improve farming practices and potentially save the planet: biochar. Watch the [full interview](https://www.youtube.com/watch?v=4xHfoblcQPo) 
 
 Spruce Haven Farm is working alongside researchers to help trailblaze a sustainable agricultural industry by adopting biochar practices and by implementing artificial intelligence (AI) into farming decisions. 
 
@@ -41,22 +41,12 @@ When reflecting on AI-LEAFs efforts to develop AI technology to improve farmer d
 
 “These brilliant people are really trying to battle the mind of a farmer,” Young said. “It’s amusing to some degree to see how difficult that is to model, but also it helps understand the weight of the decision the farmer makes.”
 
-
-
-
 AI and agriculture is a rapidly growing field. AI can be used to provide farmers with [support](https://cse.umn.edu/aileaf) to make decisions. This support can improve farm productivity and also help improve a farm’s environmental impact. 
-
-
-
 
 “We use \[AI] modeling to both define the problems of how farmers and farming activities can contribute to environmental challenges,” Li said. “We also think about how processes that we can implement on the farm actually provide us solutions to alleviate environmental impacts, while improving farm management, increasing our productivity and crop yield as well.”
 
-
-
-
 Young said AI has made tremendous advances in improving agricultural practices by understanding the thought processes of farmers. 
 
-
-
-
 “The marriage of artificial intelligence with the mind of a farmer and this promise is hard to describe,” Young said. “It’s just a multiplication of progress that we’ve seen over the last generations.”
+
+![](https://res.cloudinary.com/mxia2ylm/image/upload/f_auto,q_auto/v1796935894/AI-LEAF_Farmer_Story__Spruce_Haven_Farm_with_Douglas_Young_1.png)
