@@ -13,7 +13,7 @@ excerpt: Spruce Haven Farm in Union Springs, New York, is producing more than
   researchers are working to develop innovative decision-support tools that
   benefit both agricultural productivity and the environment.
 ---
-Dairy farms can produce more than milk. Spruce Haven Farm in Union Springs, NY, is a dairy farm that is working to turn cow manure into something that can improve farming practices and potentially save the planet: biochar. 
+Dairy farms can produce more than milk. Spruce Haven Farm in Union Springs, NY, is a dairy farm that is working to turn cow manure into something that can improve farming practices and potentially save the planet: biochar. Watch the [full interview](https://www.youtube.com/watch?v=4xHfoblcQPo) 
 
 Spruce Haven Farm is working alongside researchers to help trailblaze a sustainable agricultural industry by adopting biochar practices and by implementing artificial intelligence (AI) into farming decisions. 
 
