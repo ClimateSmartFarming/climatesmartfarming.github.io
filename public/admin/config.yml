@@ -5,6 +5,7 @@ backend:
   name: github
   repo: ClimateSmartFarming/climatesmartfarming.github.io
   branch: main
+  base_url: https://csf-cms-auth.climatesmartfarming.workers.dev
 
 # Editorial workflow: lets editors Save a draft without publishing.
 # Entries move through Draft -> In review -> Ready before going live.
@@ -12,7 +13,6 @@ publish_mode: editorial_workflow
 
 # While testing locally, the line below lets you open /admin without logging in.
 # It is COMMENTED OUT by default. See notes after the file.
-local_backend: true
 
 # Fallback location for any file NOT sent to Cloudinary (rarely used now).
 media_folder: "public/images/uploads"
