@@ -117,7 +117,7 @@ const Footer: React.FC = () => {
             <div className={styles.cornellLogosSection}>
               <div className={styles.cornellLogoItem}>
                 <a href="https://www.cornell.edu/" target="_blank" rel="noopener noreferrer"><img
-                  src="https://res.cloudinary.com/evqzzm9k/image/upload/v1784746235/csf/logos/cornell_logo_simple_b31b1b.png"
+                  src="https://res.cloudinary.com/evqzzm9k/image/upload/v1797020650/csf/logos/ihbdw5cptnmbyqvltwcu.png"
                   alt="Cornell University logo"
                   className={styles.cornellLogo}
                 /></a>

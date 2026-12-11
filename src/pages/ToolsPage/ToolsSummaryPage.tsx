@@ -11,6 +11,16 @@ const sortedCategories = [
   ...toolCategories.filter(c => c !== 'All').sort((a, b) => a.localeCompare(b)),
 ];
 
+// Our own Climate Smart Farming tools — shown in the top section, in this order.
+const CSF_TOOL_IDS = [
+  'gdd-calculator',
+  'cover-crop-planner',
+  'apple-freeze',
+  'grape-hardiness',
+  'water-deficit',
+  'climate-change',
+];
+
 // A single tool card — reused by every section so markup stays identical.
 function ToolCard({ tool }: { tool: typeof featuredTools[number] }) {
   return (
@@ -63,8 +73,10 @@ const ToolsSummaryPage: React.FC = () => {
 
   // Split view (CSF section + All Tools) only when NOT searching and no category filter.
   const isDefaultView = !search.trim() && activeCategory === 'All';
-  const csfTools = sortedTools.filter(t => t.hasIframe === true);
-  const otherTools = sortedTools.filter(t => t.hasIframe !== true);
+  const csfTools = CSF_TOOL_IDS
+    .map(id => sortedTools.find(t => t.id === id))
+    .filter((t): t is typeof featuredTools[number] => Boolean(t));
+  const otherTools = sortedTools.filter(t => !CSF_TOOL_IDS.includes(t.id));
 
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const start = (currentPage - 1) * itemsPerPage;
