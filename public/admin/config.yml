@@ -54,7 +54,7 @@ collections:
           - "Reports & Publications"
           - "Program News"
           - "Announcements"
-      - { name: "image", label: "Image URL", widget: "string", required: false, hint: "Paste a Cloudinary image URL, or upload below and use the uploaded path." }
+      - { name: "image", label: "Image", widget: "image", required: false, hint: "Click to upload a photo, or paste a Cloudinary image URL." }
       - { name: "excerpt", label: "Excerpt", widget: "text", hint: "One or two sentence summary shown on the news list." }
       - { name: "body", label: "Body", widget: "markdown" }
 
@@ -81,7 +81,7 @@ collections:
       - { name: "organization", label: "Organization", widget: "string", required: false }
       - { name: "email", label: "Email", widget: "string", required: false }
       - { name: "website", label: "Website", widget: "string", required: false }
-      - { name: "image", label: "Photo URL", widget: "string", required: false, hint: "Cloudinary image URL." }
+      - { name: "image", label: "Photo", widget: "image", required: false, hint: "Click to upload a photo, or paste a Cloudinary image URL." }
       - { name: "order", label: "Sort Order", widget: "number", required: false, value_type: "int", hint: "Lower numbers appear first." }
       - { name: "body", label: "Bio", widget: "markdown" }
 
@@ -128,7 +128,7 @@ collections:
       - { name: "category", label: "Category", widget: "string", required: false }
       - { name: "tags", label: "Tags", widget: "list", required: false, hint: "Used for filtering and search." }
       - { name: "externalLink", label: "External Link", widget: "string", required: false }
-      - { name: "image", label: "Image URL", widget: "string", required: false }
+      - { name: "image", label: "Image", widget: "image", required: false, hint: "Click to upload a photo, or paste a Cloudinary image URL." }
       - { name: "body", label: "Body", widget: "markdown", required: false }
 
   # ---------------------------------------------------------------
@@ -144,7 +144,7 @@ collections:
       - { name: "title", label: "Title", widget: "string" }
       - { name: "subtitle", label: "Subtitle", widget: "string", required: false }
       - { name: "excerpt", label: "Excerpt", widget: "text", required: false }
-      - { name: "image", label: "Image URL", widget: "string", required: false }
+      - { name: "image", label: "Image", widget: "image", required: false, hint: "Click to upload a photo, or paste a Cloudinary image URL." }
       - { name: "link", label: "Link", widget: "string", required: false }
       - { name: "linkLabel", label: "Link Button Text", widget: "string", required: false }
       - { name: "category", label: "Category", widget: "string", required: false }
@@ -180,7 +180,7 @@ collections:
           - "Climate Trends"
           - "Climate Zones"
           - "IPM & Pest Forecasting"
-      - { name: "image", label: "Thumbnail Image URL", widget: "string", hint: "Cloudinary image URL. Shown on the tools grid card and as the tool preview." }
+      - { name: "image", label: "Thumbnail Image", widget: "image", required: false, hint: "Click to upload, or paste a Cloudinary URL. Shown on the tools grid card." }
       - name: "toolType"
         label: "Tool Type"
         widget: "select"
@@ -235,6 +235,6 @@ collections:
     fields:
       - { name: "publishOnSite", label: "Publish on site", widget: "boolean", default: true, hint: "Turn OFF to hide this from the live site while keeping it here (archive). Existing items stay visible." }
       - { name: "name", label: "Name", widget: "string", hint: "Organization name (used as the logo's alt text)." }
-      - { name: "logo", label: "Logo Image", widget: "string", hint: "Cloudinary image URL of the logo (ideally a transparent PNG)." }
+      - { name: "logo", label: "Logo Image", widget: "image", hint: "Click to upload the logo (ideally a transparent PNG), or paste a Cloudinary URL." }
       - { name: "url", label: "Website Link", widget: "string", hint: "Where clicking the logo goes." }
       - { name: "order", label: "Sort Order", widget: "number", required: false, value_type: "int", hint: "Lower numbers appear first (left to right)." }
