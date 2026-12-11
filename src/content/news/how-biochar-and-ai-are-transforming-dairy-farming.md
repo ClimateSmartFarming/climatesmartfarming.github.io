@@ -4,7 +4,7 @@ title: "How Biochar and AI Are Transforming Dairy Farming "
 date: 2026-12-10
 author: Dalton Mullins, Candace Hulbert, Willow Martin
 category: Research & Publications
-image: ""
+image: "https://res.cloudinary.com/evqzzm9k/image/upload/v1797012075/csf/news/phtyey8e6kceo6ue7yw1.png"
 excerpt: Spruce Haven Farm in Union Springs, New York, is producing more than
   milk. In collaboration with Cornell University researchers and AI-LEAF, the
   dairy farm is pioneering the use of biochar and artificial intelligence to
