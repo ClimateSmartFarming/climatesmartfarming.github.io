@@ -1,4 +1,4 @@
----
+﻿---
 id: kitty-oneil
 name: Kitty O'Neil
 type: extension
@@ -7,4 +7,5 @@ lat: 42.4534
 lng: -76.4735
 description: Cornell University Extension specialist.
 county: Tompkins County
+email: kitty.oneil@cornell.edu
 ---
