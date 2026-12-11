@@ -320,6 +320,8 @@ export default function NetworkPage() {
                       <small>{member.location}</small>
                       <br />
                       <small className={styles.popupCounty}>{member.county}</small>
+                      {member.email && (<><br /><small><a href={`mailto:${member.email}`}>{member.email}</a></small></>)}
+                      {member.website && (<><br /><small><a href={member.website} target="_blank" rel="noopener noreferrer">Visit website</a></small></>)}
                     </div>
                   </Popup>
                 </Marker>
