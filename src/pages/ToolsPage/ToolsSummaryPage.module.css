@@ -481,3 +481,11 @@
   .grid { grid-template-columns: 1fr; }
 }
 
+
+/* Default-view sections (CSF + All Tools) */
+.toolSection {
+  margin-bottom: 2.5rem;
+}
+.toolSection:last-child {
+  margin-bottom: 0;
+}

@@ -11,6 +11,39 @@ const sortedCategories = [
   ...toolCategories.filter(c => c !== 'All').sort((a, b) => a.localeCompare(b)),
 ];
 
+// A single tool card — reused by every section so markup stays identical.
+function ToolCard({ tool }: { tool: typeof featuredTools[number] }) {
+  return (
+    <Link
+      key={tool.id}
+      to={`/tools/${tool.id}`}
+      className={`${styles.card} ${!tool.hasIframe ? styles.cardExternal : ''}`}
+    >
+      {tool.image ? (
+        <img
+          src={tool.image}
+          alt={tool.title}
+          loading="lazy"
+          className={styles.cardImage}
+        />
+      ) : (
+        <div className={styles.cardImagePlaceholder}>
+          <span className={styles.cardIconLarge}>{tool.icon}</span>
+        </div>
+      )}
+      <div className={styles.cardBody}>
+        <h3 className={styles.cardTitle}>{tool.title}</h3>
+        <p className={styles.cardDesc}>{tool.description}</p>
+        <div className={styles.cardFooter}>
+          <span className={styles.cardCta}>
+            {tool.hasIframe ? 'Launch Tool →' : 'View Details →'}
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 const ToolsSummaryPage: React.FC = () => {
   useSEO({ title: 'Climate Smart Farming Tools', description: 'Free, location-specific climate and weather decision tools for Northeast farmers, developed by Cornell and the Northeast Regional Climate Center.', path: '/tools' });
   const [activeCategory, setActiveCategory] = useState('All');
@@ -27,6 +60,11 @@ const ToolsSummaryPage: React.FC = () => {
       t.category.toLowerCase().includes(q);
     return matchCat && matchSearch;
   });
+
+  // Split view (CSF section + All Tools) only when NOT searching and no category filter.
+  const isDefaultView = !search.trim() && activeCategory === 'All';
+  const csfTools = sortedTools.filter(t => t.hasIframe === true);
+  const otherTools = sortedTools.filter(t => t.hasIframe !== true);
 
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const start = (currentPage - 1) * itemsPerPage;
@@ -109,7 +147,33 @@ const ToolsSummaryPage: React.FC = () => {
         </aside>
 
         <main className={styles.main}>
-          {filtered.length === 0 ? (
+          {isDefaultView ? (
+            /* ---- Default view: CSF section on top, All Tools below ---- */
+            <>
+              {csfTools.length > 0 && (
+                <section className={styles.toolSection}>
+                  <h2 className={styles.sectionTitle}>Climate Smart Farming Tools</h2>
+                  <p className={styles.sectionNote}>
+                    Interactive tools built and maintained by Cornell and the Northeast Regional Climate Center.
+                  </p>
+                  <div className={styles.grid}>
+                    {csfTools.map(tool => <ToolCard key={tool.id} tool={tool} />)}
+                  </div>
+                </section>
+              )}
+
+              <section className={styles.toolSection}>
+                <h2 className={styles.sectionTitle}>All Tools</h2>
+                <p className={styles.sectionNote}>
+                  Additional climate, weather, and agricultural tools from trusted partners.
+                </p>
+                <div className={styles.grid}>
+                  {otherTools.map(tool => <ToolCard key={tool.id} tool={tool} />)}
+                </div>
+              </section>
+            </>
+          ) : filtered.length === 0 ? (
+            /* ---- Searching/filtering: no results ---- */
             <div className={styles.empty}>
               <p>No tools match your search. Try a different keyword or category.</p>
               <button onClick={() => { handleSearch(''); handleFilter('All'); }} className={styles.resetBtn}>
@@ -117,6 +181,7 @@ const ToolsSummaryPage: React.FC = () => {
               </button>
             </div>
           ) : (
+            /* ---- Searching/filtering: one combined grid (paginated) ---- */
             <>
               <div className={styles.resultsRow}>
                 <p className={styles.resultsInfo}>
@@ -138,35 +203,7 @@ const ToolsSummaryPage: React.FC = () => {
               </div>
 
               <div className={styles.grid}>
-                {paginated.map(tool => (
-                  <Link
-                    key={tool.id}
-                    to={`/tools/${tool.id}`}
-                    className={`${styles.card} ${!tool.hasIframe ? styles.cardExternal : ''}`}
-                  >
-                    {tool.image ? (
-                      <img
-                        src={tool.image}
-                        alt={tool.title}
-                        loading="lazy"
-                        className={styles.cardImage}
-                      />
-                    ) : (
-                      <div className={styles.cardImagePlaceholder}>
-                        <span className={styles.cardIconLarge}>{tool.icon}</span>
-                      </div>
-                    )}
-                    <div className={styles.cardBody}>
-                      <h3 className={styles.cardTitle}>{tool.title}</h3>
-                      <p className={styles.cardDesc}>{tool.description}</p>
-                      <div className={styles.cardFooter}>
-                        <span className={styles.cardCta}>
-                          {tool.hasIframe ? 'Launch Tool →' : 'View Details →'}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
+                {paginated.map(tool => <ToolCard key={tool.id} tool={tool} />)}
               </div>
 
               {totalPages > 1 && (
